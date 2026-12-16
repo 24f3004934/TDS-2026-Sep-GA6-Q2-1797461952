@@ -1,0 +1,12 @@
+# Reproducible extraction instructions
+import requests, json
+
+url = "https://sanand0.github.io/tds-2026-sep-ga6/chart.json"
+res = requests.get(url)
+data = res.json()
+
+output = {
+    "assignment": data.get("assignment", "GA6-Q2"),
+    "values": data.get("values", {})
+}
+print(json.dumps(output))
